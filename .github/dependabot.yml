@@ -1,11 +1,26 @@
 # https://docs.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
 version: 2
+
+multi-ecosystem-groups:
+  dependencies:
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "08:00"
+      timezone: "Europe/Berlin"
+    assignees: [ "KonradHoeffner" ]
+
 updates:
   - package-ecosystem: "github-actions"
-    directory: "/.github/workflows"
-    commit-message:
-      prefix: 'ci'
-      include: 'scope'
-    assignees: ["KonradHoeffner"]
-    schedule:
-      interval: "daily"
+    directory: "/"
+    patterns: [ "*" ]
+    multi-ecosystem-group: "dependencies"
+    cooldown:
+      default-days: 1
+
+  - package-ecosystem: "docker"
+    directory: "/"
+    patterns: [ "*" ]
+    multi-ecosystem-group: "dependencies"
+    cooldown:
+      default-days: 1
