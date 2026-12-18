@@ -16,11 +16,11 @@ updates:
     patterns: [ "*" ]
     multi-ecosystem-group: "dependencies"
     cooldown:
-      default-days: 1
+      default-days: 0
 
   - package-ecosystem: "docker"
     directory: "/"
     patterns: [ "*" ]
     multi-ecosystem-group: "dependencies"
     cooldown:
-      default-days: 1
+      default-days: 0
